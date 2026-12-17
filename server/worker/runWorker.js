@@ -3,7 +3,7 @@ import { processEvents } from "./jobs/processEvents.js";
 
 let isRunning = false;
 
-export async function runWorker() {
+export async function runWorkerOnce() {
   if (isRunning) {
     console.log("Worker is already running. Skipping this run.");
     return;
