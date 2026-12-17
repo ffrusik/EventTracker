@@ -15,3 +15,5 @@ router.post("/internal/poll", async (req, res) => {
 
   res.status(202).json({ message: "Worker run started" });
 });
+
+export default router;
