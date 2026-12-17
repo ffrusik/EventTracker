@@ -29,7 +29,7 @@ export async function getEvents() {
 export async function saveEventInfo(data) {
   await pool.query(
     "INSERT INTO events_info (event_id, source_id, title, info, url) VALUES ($1, $2, $3, $4, $5)",
-    [data.eventId, data.source_id, data.title, data.info, data.url],
+    [data.eventId, data.sourceId, data.title, data.info, data.url],
   );
 }
 
