@@ -92,9 +92,10 @@ export async function getEventInfo(req, res) {
   try {
     const result = await pool.query(
       `
-        SELECT ei.*
+        SELECT ei.*, s.name AS source
         FROM events_info ei
         JOIN events e ON e.id = ei.event_id
+        JOIN sources s ON s.id = ei.source_id
         WHERE ei.event_id = $1
           AND e.user_id = $2
         ORDER BY ei.created_at DESC
