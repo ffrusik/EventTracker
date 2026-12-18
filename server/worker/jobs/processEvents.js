@@ -2,7 +2,7 @@ import { saveEventInfo, hasSameEventInfo } from "../services/eventService.js";
 import { search } from "../services/searchService.js";
 
 export async function processEvents(event) {
-  const results = await search(event.query);
+  const results = await search(event.query, event.sources);
   console.log(`Found ${results.length} results for event "${event.query}"`);
 
   for (const result of results) {
